@@ -1,0 +1,10 @@
+# Pinned fingerprints of findings confirmed as false positives.
+# Format: <commit>:<file>:<rule>:<line>
+# Add a new line here when you triage a finding and decide it is safe to ignore.
+
+# api-param-coverage: test fixture, value is literally "gsk_test12345678901234567890"
+9c210be511914510dcee25f92bf7fbeeaf827598:tests/unit/cli/test_cli_utils.py:generic-api-key:126
+
+# remote-desk: example config and docs reference, value is "minha-senha-secreta-456"
+6500bd4e80d494968b7a02c179ff46ab10c5c611:desktop/config.example.json:generic-api-key:5
+6500bd4e80d494968b7a02c179ff46ab10c5c611:CLAUDE.md:generic-api-key:166

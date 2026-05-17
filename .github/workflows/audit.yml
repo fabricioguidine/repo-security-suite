@@ -1,0 +1,65 @@
+name: Scheduled secrets audit
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC.
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout this toolkit
+        uses: actions/checkout@v4
+
+      - name: Run gitleaks on every repo accessible to GITLEAKS_TOKEN
+        env:
+          GITHUB_TOKEN: ${{ secrets.AUDIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -sL -o gitleaks.tgz \
+            "$(curl -s https://api.github.com/repos/gitleaks/gitleaks/releases/latest \
+               | grep -oE '"browser_download_url": *"[^"]+linux_x64\.tar\.gz"' \
+               | sed 's/.*: *"//;s/"$//')"
+          tar -xzf gitleaks.tgz
+          chmod +x gitleaks
+
+          mkdir -p reports cache
+          page=1
+          total_findings=0
+          while :; do
+            batch=$(curl -s -H "Authorization: Bearer $GITHUB_TOKEN" \
+              "https://api.github.com/user/repos?per_page=100&type=owner&page=$page")
+            count=$(echo "$batch" | grep -c '"full_name"' || true)
+            [ "$count" = "0" ] && break
+            for repo in $(echo "$batch" | grep -oE '"full_name": *"[^"]+"' | sed 's/.*: *"//;s/"$//'); do
+              safe=$(echo "$repo" | tr '/' '_')
+              git clone --quiet "https://${GITHUB_TOKEN}@github.com/${repo}.git" "cache/$safe" || continue
+              ./gitleaks detect --source "cache/$safe" \
+                --config .gitleaks.toml \
+                --gitleaks-ignore-path .gitleaksignore \
+                --report-format json \
+                --report-path "reports/${safe}.json" \
+                --no-banner --redact || true
+              n=$(grep -c '"RuleID"' "reports/${safe}.json" 2>/dev/null || echo 0)
+              total_findings=$((total_findings + n))
+              echo "$n  $repo"
+              rm -rf "cache/$safe"
+            done
+            [ "$count" -lt 100 ] && break
+            page=$((page + 1))
+          done
+
+          echo "Total findings: $total_findings"
+          if [ "$total_findings" -gt 0 ]; then
+            exit 1
+          fi
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-reports
+          path: reports/
+          retention-days: 30
