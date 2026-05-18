@@ -1,0 +1,39 @@
+# gitleaks config — extends the built-in default ruleset and adds project-wide
+# allowlists for patterns we have already triaged as false positives.
+#
+# Run: gitleaks detect --config .gitleaks.toml --source <repo>
+
+[extend]
+useDefault = true
+
+# ---------------------------------------------------------------------------
+# Global allowlist — paths and values we never want to flag.
+# ---------------------------------------------------------------------------
+[allowlist]
+description = "Global ignores for known false-positive sources"
+
+paths = [
+  # Crawled / archived HTML pages embed analytics tokens, expired JWTs,
+  # CSRF tokens, and other public values that look like secrets.
+  '''(^|/)frontend/data/(html|reskinned|extracts|state)/''',
+  '''(^|/)frontend/pages/''',
+  # Example / sample config files are intentionally placeholders.
+  '''\.example\.(json|yaml|yml|env|conf|toml|ini)$''',
+  '''(^|/)examples?/''',
+  # Lockfiles contain hashes that gitleaks sometimes flags.
+  '''(^|/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|Pipfile\.lock|Cargo\.lock|go\.sum)$''',
+  # Minified bundles.
+  '''\.min\.(js|css)$''',
+  # Build artefacts.
+  '''(^|/)(dist|build|out|node_modules|\.venv|venv|__pycache__)/''',
+]
+
+regexes = [
+  # Obvious test/placeholder values.
+  '''test[-_]?key[-_]?12345''',
+  '''(?i)(your|my|fake|sample|dummy|placeholder|example|test|demo)[-_]?(api[-_]?key|token|secret|password)''',
+  '''(?i)minha[-_]?senha''',
+  # Cloudflare Web Analytics beacon (public by design — embedded in any
+  # CF Analytics-enabled site; not a credential).
+  '''data-cf-beacon''',
+]
