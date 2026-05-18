@@ -26,8 +26,7 @@ def run(
 
     if not rotated:
         console().print(
-            "[red]refusing to run without --rotated. "
-            "Revoke the secret at the provider first.[/red]"
+            "[red]refusing to run without --rotated. Revoke the secret at the provider first.[/red]"
         )
         return 2
 

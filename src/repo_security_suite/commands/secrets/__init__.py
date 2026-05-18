@@ -17,18 +17,21 @@ app = typer.Typer(
 )
 
 
-@app.command()
-def install() -> None:
+@app.command("install")
+def _install() -> None:
     """Install gitleaks binary + git-filter-repo for the secret-scanning workflow."""
     settings = load_settings()
     raise typer.Exit(code=install_cmd.run(settings))
 
 
-@app.command()
-def scan(
+@app.command("scan")
+def _scan(
     remote: Annotated[
         bool,
-        typer.Option("--remote", help="Also fetch and scan every repo accessible to $GITHUB_TOKEN."),
+        typer.Option(
+            "--remote",
+            help="Also fetch and scan every repo accessible to $GITHUB_TOKEN.",
+        ),
     ] = False,
     owned_only: Annotated[
         bool,
@@ -37,7 +40,8 @@ def scan(
     local_root: Annotated[
         str | None,
         typer.Option(
-            "--local-root", help="Directory tree to walk for local clones (default ~/Documents/repos)."
+            "--local-root",
+            help="Directory tree to walk for local clones (default ~/Documents/repos).",
         ),
     ] = None,
 ) -> None:
@@ -53,8 +57,8 @@ def scan(
     )
 
 
-@app.command()
-def purge(
+@app.command("purge")
+def _purge(
     repo: Annotated[str, typer.Option("--repo", help="Path to local clone of the repo to clean.")],
     secret: Annotated[str, typer.Option("--secret", help="Exact literal string to redact.")],
     rotated: Annotated[
@@ -66,7 +70,10 @@ def purge(
     ] = False,
     push: Annotated[
         bool,
-        typer.Option("--push", help="Force-push every ref after rewriting (prompts before pushing)."),
+        typer.Option(
+            "--push",
+            help="Force-push every ref after rewriting (prompts before pushing).",
+        ),
     ] = False,
 ) -> None:
     """Redact a confirmed-leaked secret from a repo's entire git history."""

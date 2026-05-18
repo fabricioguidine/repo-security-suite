@@ -20,15 +20,15 @@ app = typer.Typer(
 )
 
 
-@app.command()
-def doctor() -> None:
+@app.command("doctor")
+def _doctor() -> None:
     """Check environment: git, osv-scanner, GITHUB_TOKEN, feed reachability."""
     settings = load_settings()
     raise typer.Exit(code=doctor_cmd.run(settings))
 
 
-@app.command()
-def inventory(
+@app.command("inventory")
+def _inventory(
     skip_remote: Annotated[
         bool,
         typer.Option("--skip-remote", help="Do not query GitHub; only walk local roots."),
@@ -40,7 +40,7 @@ def inventory(
 
 
 @app.command("fetch-feeds")
-def fetch_feeds(
+def _fetch_feeds(
     force: Annotated[bool, typer.Option("--force", help="Ignore TTL, refresh every feed.")] = False,
 ) -> None:
     """Refresh threat feeds into the local state DB."""
@@ -48,8 +48,8 @@ def fetch_feeds(
     raise typer.Exit(code=fetch_feeds_cmd.run(settings, force=force))
 
 
-@app.command()
-def scan(
+@app.command("scan")
+def _scan(
     repo: Annotated[str | None, typer.Option("--repo", help="Scan a single repo by name.")] = None,
     scan_all: Annotated[
         bool, typer.Option("--all", help="Scan every repo from inventory.")
@@ -78,8 +78,8 @@ def scan(
     )
 
 
-@app.command()
-def report(
+@app.command("report")
+def _report(
     last: Annotated[
         bool, typer.Option("--last", help="Rerender the most recent run (default).")
     ] = False,
@@ -93,8 +93,8 @@ def report(
     raise typer.Exit(code=report_cmd.run(settings, render_last=last, run_date=date))
 
 
-@app.command()
-def patch(
+@app.command("patch")
+def _patch(
     dry_run: Annotated[
         bool, typer.Option("--dry-run", help="Emit .patch files only (default).")
     ] = True,
