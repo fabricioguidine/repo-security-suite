@@ -4,11 +4,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from breach_radar.config import Settings
-from breach_radar.feeds.base import FeedResult
-from breach_radar.feeds.registry import _is_stale, default_feeds, run_all
-from breach_radar.inventory.types import InventorySnapshot
-from breach_radar.state.db import FeedRecord, get_engine, open_session
+from repo_security_suite.config import Settings
+from repo_security_suite.feeds.base import FeedResult
+from repo_security_suite.feeds.registry import _is_stale, default_feeds, run_all
+from repo_security_suite.inventory.types import InventorySnapshot
+from repo_security_suite.state.db import FeedRecord, get_engine, open_session
 
 
 @dataclass

@@ -6,8 +6,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from breach_radar.config import Settings
-from breach_radar.feeds.ghsa import GhsaFeed, GhsaFeedError
+from repo_security_suite.config import Settings
+from repo_security_suite.feeds.ghsa import GhsaFeed, GhsaFeedError
 
 
 def _advisory(ghsa_id: str) -> dict[str, object]:

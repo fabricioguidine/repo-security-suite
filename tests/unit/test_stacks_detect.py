@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from breach_radar.stacks.detect import detect_stack
+from repo_security_suite.stacks.detect import detect_stack
 
 
 def _touch(p: Path, content: str = "") -> None:

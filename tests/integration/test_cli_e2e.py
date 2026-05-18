@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from breach_radar.cli import app
+from repo_security_suite.cli import app
 from tests.fixtures.malicious_repos import (
     make_axios_attack_repo,
     make_clean_repo,
@@ -24,16 +24,16 @@ def _git_available() -> bool:
 
 @pytest.fixture(autouse=True)
 def isolate_settings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """Point breach-radar at a tmp project root so it never touches the real cache."""
+    """Point rss at a tmp project root so it never touches the real cache."""
     project_root = tmp_path / "project"
     project_root.mkdir()
-    monkeypatch.setenv("BREACH_RADAR_PROJECT_ROOT", str(project_root))
+    monkeypatch.setenv("RSS_PROJECT_ROOT", str(project_root))
     monkeypatch.delenv("GITHUB_TOKEN", raising=False)
     return project_root
 
 
 def test_doctor_command_runs(isolate_settings: Path) -> None:
-    result = CliRunner().invoke(app, ["doctor"])
+    result = CliRunner().invoke(app, ["deps", "doctor"])
     assert result.exit_code in {0, 1}
     assert "git" in result.stdout
 
@@ -47,8 +47,8 @@ def test_inventory_skip_remote_lists_local_repos(
     sub = repos_root / "alpha"
     sub.mkdir()
     subprocess.run(["git", "init", "-q", "-b", "main", str(sub)], check=True, capture_output=True)
-    monkeypatch.setenv("BREACH_RADAR_LOCAL_ROOTS", f'["{repos_root.as_posix()}"]')
-    result = CliRunner().invoke(app, ["inventory", "--skip-remote"])
+    monkeypatch.setenv("RSS_LOCAL_ROOTS", f'["{repos_root.as_posix()}"]')
+    result = CliRunner().invoke(app, ["deps", "inventory", "--skip-remote"])
     assert result.exit_code == 0
     inv = isolate_settings / ".cache" / "inventory.json"
     assert inv.exists()
@@ -80,7 +80,7 @@ def test_scan_emits_reports_and_finds_axios(isolate_settings: Path, tmp_path: Pa
     }
     (cache / "inventory.json").write_text(json.dumps(inv), encoding="utf-8")
 
-    result = CliRunner().invoke(app, ["scan", "--all", "--skip-osv"])
+    result = CliRunner().invoke(app, ["deps", "scan", "--all", "--skip-osv"])
     assert result.exit_code == 1  # findings present
     reports = list((isolate_settings / "reports").iterdir())
     assert reports
@@ -115,11 +115,11 @@ def test_patch_dry_run_after_scan(isolate_settings: Path, tmp_path: Path) -> Non
         ],
     }
     (cache / "inventory.json").write_text(json.dumps(inv), encoding="utf-8")
-    scan_result = CliRunner().invoke(app, ["scan", "--all", "--skip-osv"])
+    scan_result = CliRunner().invoke(app, ["deps", "scan", "--all", "--skip-osv"])
     assert scan_result.exit_code == 1
 
     # patch --dry-run should produce a plan; without a fix_target it'll be no_fix_known
-    patch_result = CliRunner().invoke(app, ["patch", "--dry-run"])
+    patch_result = CliRunner().invoke(app, ["deps", "patch", "--dry-run"])
     assert patch_result.exit_code == 0
 
 
@@ -148,9 +148,9 @@ def test_report_after_scan(isolate_settings: Path, tmp_path: Path) -> None:
         ),
         encoding="utf-8",
     )
-    scan_result = CliRunner().invoke(app, ["scan", "--all", "--skip-osv"])
+    scan_result = CliRunner().invoke(app, ["deps", "scan", "--all", "--skip-osv"])
     assert scan_result.exit_code == 0
-    report_result = CliRunner().invoke(app, ["report", "--last"])
+    report_result = CliRunner().invoke(app, ["deps", "report", "--last"])
     assert report_result.exit_code == 0
     runs = list((isolate_settings / "reports").iterdir())
     latest = max(runs, key=lambda p: p.name)
@@ -173,6 +173,6 @@ def test_patch_apply_is_gated(isolate_settings: Path) -> None:
         ),
         encoding="utf-8",
     )
-    result = CliRunner().invoke(app, ["patch", "--apply"])
+    result = CliRunner().invoke(app, ["deps", "patch", "--apply"])
     assert result.exit_code == 2
     assert "disabled in v1" in result.stdout

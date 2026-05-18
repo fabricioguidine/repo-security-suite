@@ -5,14 +5,14 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from breach_radar.normalize.finding import (
+from repo_security_suite.normalize.finding import (
     Category,
     FindingSource,
     Severity,
     make_finding,
 )
-from breach_radar.patch.diff_only import emit_run_diffs
-from breach_radar.patch.planner import PatchStatus, plan_all
+from repo_security_suite.patch.diff_only import emit_run_diffs
+from repo_security_suite.patch.planner import PatchStatus, plan_all
 
 
 def test_axios_fix_produces_clean_bump_diff(tmp_path: Path) -> None:

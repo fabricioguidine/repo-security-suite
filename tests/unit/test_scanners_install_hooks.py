@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from breach_radar.config import Settings
-from breach_radar.inventory.types import ManifestHit, StackProfile
-from breach_radar.normalize.finding import Category, Severity
-from breach_radar.scanners.install_hooks import InstallHooksScanner
+from repo_security_suite.config import Settings
+from repo_security_suite.inventory.types import ManifestHit, StackProfile
+from repo_security_suite.normalize.finding import Category, Severity
+from repo_security_suite.scanners.install_hooks import InstallHooksScanner
 
 
 def _stack(*hits: ManifestHit) -> StackProfile:

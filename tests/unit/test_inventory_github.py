@@ -6,8 +6,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from breach_radar.config import Settings
-from breach_radar.inventory.github import GitHubInventoryError, list_user_repos
+from repo_security_suite.config import Settings
+from repo_security_suite.inventory.github import GitHubInventoryError, list_user_repos
 
 
 def _repo_payload(name: str, **overrides: object) -> dict[str, object]:

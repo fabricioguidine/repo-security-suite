@@ -4,10 +4,10 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from breach_radar.commands import fetch_feeds as fetch_feeds_cmd
-from breach_radar.commands import fetch_feeds as fetch_feeds_module
-from breach_radar.config import Settings
-from breach_radar.feeds.base import FeedResult
+from repo_security_suite.commands.deps import fetch_feeds as fetch_feeds_cmd
+from repo_security_suite.commands.deps import fetch_feeds as fetch_feeds_module
+from repo_security_suite.config import Settings
+from repo_security_suite.feeds.base import FeedResult
 
 
 @dataclass

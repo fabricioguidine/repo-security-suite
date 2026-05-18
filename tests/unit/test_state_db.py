@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 
-from breach_radar.state.db import FeedRecord, get_engine, open_session
+from repo_security_suite.state.db import FeedRecord, get_engine, open_session
 
 
 def test_engine_creates_tables(tmp_path: Path) -> None:

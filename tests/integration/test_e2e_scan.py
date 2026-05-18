@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from breach_radar.config import Settings
-from breach_radar.engine.pipeline import build_default_scanners, scan_repo
-from breach_radar.inventory.types import LocalCheckout, Repo
-from breach_radar.normalize.finding import Category, Severity
-from breach_radar.stacks.detect import detect_stack
+from repo_security_suite.config import Settings
+from repo_security_suite.engine.pipeline import build_default_scanners, scan_repo
+from repo_security_suite.inventory.types import LocalCheckout, Repo
+from repo_security_suite.normalize.finding import Category, Severity
+from repo_security_suite.stacks.detect import detect_stack
 from tests.fixtures.malicious_repos import (
     make_axios_attack_repo,
     make_clean_repo,

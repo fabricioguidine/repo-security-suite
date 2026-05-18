@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from breach_radar.config import Settings
-from breach_radar.inventory.orchestrator import (
+from repo_security_suite.config import Settings
+from repo_security_suite.inventory.orchestrator import (
     collect_inventory,
     load_inventory,
 )

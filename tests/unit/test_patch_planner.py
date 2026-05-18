@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from breach_radar.normalize.finding import (
+from repo_security_suite.normalize.finding import (
     Category,
     FindingSource,
     Severity,
     make_finding,
 )
-from breach_radar.patch.planner import PatchStatus, plan_one
+from repo_security_suite.patch.planner import PatchStatus, plan_one
 
 
 def test_plan_one_requirements_clean_bump(tmp_path: Path) -> None:

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from breach_radar.inventory.local import discover_checkouts, name_for_checkout
+from repo_security_suite.inventory.local import discover_checkouts, name_for_checkout
 
 
 def _git_available() -> bool:

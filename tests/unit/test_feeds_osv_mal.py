@@ -8,8 +8,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from breach_radar.config import Settings
-from breach_radar.feeds.osv_mal import OsvMalFeed
+from repo_security_suite.config import Settings
+from repo_security_suite.feeds.osv_mal import OsvMalFeed
 
 
 def _make_zip(entries: dict[str, dict[str, object]]) -> bytes:

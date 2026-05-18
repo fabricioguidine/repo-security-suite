@@ -4,8 +4,8 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from breach_radar.commands import report as report_cmd
-from breach_radar.config import Settings
+from repo_security_suite.commands.deps import report as report_cmd
+from repo_security_suite.config import Settings
 
 
 def _write_run(reports_dir: Path, ts: str, findings_by_repo: dict[str, list[dict]]) -> Path:

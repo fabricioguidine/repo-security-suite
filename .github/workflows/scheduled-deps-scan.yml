@@ -1,8 +1,8 @@
-name: scheduled-scan
+name: scheduled-deps-scan
 
 on:
   schedule:
-    - cron: "0 6 * * 1"   # Monday 06:00 UTC, matches secrets-audit-toolkit cadence
+    - cron: "0 6 * * 1"   # Monday 06:00 UTC, matches the secrets sweep cadence
   workflow_dispatch:
 
 permissions:
@@ -30,28 +30,28 @@ jobs:
       - name: Doctor
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: uv run breach-radar doctor
+        run: uv run rss deps doctor
 
       - name: Inventory
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: uv run breach-radar inventory || true
+        run: uv run rss deps inventory || true
 
       - name: Fetch feeds
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: uv run breach-radar fetch-feeds || true
+        run: uv run rss deps fetch-feeds || true
 
       - name: Scan all
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: uv run breach-radar scan --all || true
+        run: uv run rss deps scan --all || true
 
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: breach-radar-reports-${{ github.run_id }}
+          name: rss-deps-reports-${{ github.run_id }}
           path: reports/
           if-no-files-found: warn
           retention-days: 30

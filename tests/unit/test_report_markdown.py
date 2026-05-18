@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from breach_radar.normalize.finding import (
+from repo_security_suite.normalize.finding import (
     Category,
     FindingSource,
     Severity,
     make_finding,
 )
-from breach_radar.report.markdown import write_repo_markdown, write_run_markdown
+from repo_security_suite.report.markdown import write_repo_markdown, write_run_markdown
 
 
 def test_run_markdown_no_findings(tmp_path: Path) -> None:

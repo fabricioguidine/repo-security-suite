@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from breach_radar.patch.diff_only import emit_run_diffs
-from breach_radar.patch.planner import PatchPlan, PatchStatus
+from repo_security_suite.patch.diff_only import emit_run_diffs
+from repo_security_suite.patch.planner import PatchPlan, PatchStatus
 
 
 def test_emit_run_diffs_groups_by_repo(tmp_path: Path) -> None:

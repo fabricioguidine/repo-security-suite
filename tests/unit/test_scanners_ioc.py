@@ -3,11 +3,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from breach_radar.config import Settings
-from breach_radar.inventory.types import ManifestHit, StackProfile
-from breach_radar.normalize.finding import Category, Severity
-from breach_radar.scanners.ioc import IocScanner
-from breach_radar.scanners.known_bad import KnownBadStore, load_known_bad
+from repo_security_suite.config import Settings
+from repo_security_suite.inventory.types import ManifestHit, StackProfile
+from repo_security_suite.normalize.finding import Category, Severity
+from repo_security_suite.scanners.ioc import IocScanner
+from repo_security_suite.scanners.known_bad import KnownBadStore, load_known_bad
 
 
 def _seed_feed_files(settings: Settings) -> None:

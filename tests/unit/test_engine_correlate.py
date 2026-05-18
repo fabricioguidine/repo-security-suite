@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-from breach_radar.engine.correlate import correlate
-from breach_radar.normalize.finding import (
+from repo_security_suite.engine.correlate import correlate
+from repo_security_suite.normalize.finding import (
     Category,
     FindingSource,
     Severity,

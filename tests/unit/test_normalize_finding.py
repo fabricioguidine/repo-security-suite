@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from breach_radar.normalize.finding import (
+from repo_security_suite.normalize.finding import (
     SEVERITY_ORDER,
     Category,
     Severity,

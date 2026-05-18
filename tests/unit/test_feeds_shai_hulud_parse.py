@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from breach_radar.feeds.shai_hulud import _collect_compromised
+from repo_security_suite.feeds.shai_hulud import _collect_compromised
 
 
 def test_collect_compromised_dedupes_and_picks_up_json_and_text(tmp_path: Path) -> None:

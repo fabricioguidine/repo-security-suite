@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from breach_radar.normalize.finding import Category, Severity
-from breach_radar.scanners.osv_scanner import _parse_osv_output
+from repo_security_suite.normalize.finding import Category, Severity
+from repo_security_suite.scanners.osv_scanner import _parse_osv_output
 
 
 def test_parses_vuln_with_high_severity() -> None:
