@@ -108,3 +108,54 @@ def seed_known_bad_feeds(cache_dir: Path) -> None:
         json.dumps({"compromised": []}),
         encoding="utf-8",
     )
+
+
+def make_secret_leak_repo(root: Path) -> Path:
+    """A synthetic repo seeded with FAKE/DUMMY secrets (never a real credential).
+
+    The values are syntactically valid-looking but generated for tests only.
+    A secret scanner should flag every planted item below.
+    """
+    repo = root / "secret-leak"
+    repo.mkdir(parents=True, exist_ok=True)
+
+    # Fake AWS access key id (AKIA + 16 chars) + 40-char secret key. Synthetic.
+    (repo / "config.py").write_text(
+        "AWS_ACCESS_KEY_ID = 'AKIAZ7Q9R2W4N6M8K1P3'\n"
+        "aws_secret_access_key = 'wJ4lr0utZ9P2mWnXrYbV1cD3eF4gH5j6K7lM8nQ0'\n",
+        encoding="utf-8",
+    )
+
+    # Fake .env with a GitHub PAT-shaped token and a generic API key.
+    (repo / ".env").write_text(
+        "GITHUB_TOKEN=ghp_0123456789abcdefABCDEF0123456789zzzz\n"
+        "API_KEY='aZ09kQ7tuc9P2mWnXrYbV1cD3eF4gH5j'\n",
+        encoding="utf-8",
+    )
+
+    # Fake PEM private key block.
+    (repo / "id_rsa").write_text(
+        "-----BEGIN RSA PRIVATE KEY-----\n"
+        "MIIEowIBAAKCAQEA0aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789abcdefghijkl\n"
+        "RFwKEYMATERIALfortestingONLYnotREALnotREALnotREALnotREALnotREALx\n"
+        "-----END RSA PRIVATE KEY-----\n",
+        encoding="utf-8",
+    )
+    return repo
+
+
+def make_clean_secret_repo(root: Path) -> Path:
+    """A repo with only placeholder/example values that must NOT be flagged."""
+    repo = root / "clean-secrets"
+    repo.mkdir(parents=True, exist_ok=True)
+    (repo / "settings.py").write_text(
+        "API_KEY = 'your-api-key-here'\n"
+        "PASSWORD = 'changeme'\n"
+        "TOKEN = 'example-token-placeholder'\n",
+        encoding="utf-8",
+    )
+    (repo / "README.md").write_text(
+        "Set `AWS_SECRET_ACCESS_KEY` to your real key. Do not commit it.\n",
+        encoding="utf-8",
+    )
+    return repo
