@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="repo-security-suite">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#882c28"/>
+    </linearGradient>
+    <linearGradient id="accentbar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f85149"/>
+      <stop offset="1" stop-color="#882c28"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="#0d1117" fill-opacity="0.55"/>
+  <rect x="0" y="0" width="14" height="300" fill="url(#accentbar)"/>
+  <circle cx="1080" cy="80" r="180" fill="#f85149" fill-opacity="0.06"/>
+  <circle cx="1140" cy="240" r="120" fill="#f85149" fill-opacity="0.05"/>
+  <text x="60" y="96" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="56" font-weight="700" fill="#f0f6fc">repo-security-suite</text>
+  <text x="60" y="152" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="24" fill="#8b949e">One CLI, two scanners — secret-leak detection and supply-chain</text><text x="60" y="186" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="24" fill="#8b949e">compromise auditing for all your repos</text>
+  <g><rect x="60" y="232" rx="13" ry="13" width="130" height="30" fill="#161b22" stroke="#f85149" stroke-opacity="0.45"/><text x="125" y="252" text-anchor="middle" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="14" fill="#c9d1d9">Python 3.12+</text></g><g><rect x="202" y="232" rx="13" ry="13" width="67" height="30" fill="#161b22" stroke="#f85149" stroke-opacity="0.45"/><text x="236" y="252" text-anchor="middle" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="14" fill="#c9d1d9">Typer</text></g><g><rect x="281" y="232" rx="13" ry="13" width="112" height="30" fill="#161b22" stroke="#f85149" stroke-opacity="0.45"/><text x="337" y="252" text-anchor="middle" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="14" fill="#c9d1d9">OSV + GHSA</text></g><g><rect x="405" y="232" rx="13" ry="13" width="94" height="30" fill="#161b22" stroke="#f85149" stroke-opacity="0.45"/><text x="452" y="252" text-anchor="middle" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="14" fill="#c9d1d9">gitleaks</text></g><g><rect x="511" y="232" rx="13" ry="13" width="40" height="30" fill="#161b22" stroke="#f85149" stroke-opacity="0.45"/><text x="531" y="252" text-anchor="middle" font-family="SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace" font-size="14" fill="#c9d1d9">uv</text></g>
+</svg>
