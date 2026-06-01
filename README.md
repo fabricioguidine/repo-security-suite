@@ -1,30 +1,11 @@
-<div align="center">
+# repo-security-suite
 
-<img src=".github/assets/banner.svg" alt="repo-security-suite" width="100%">
+[![CI](https://github.com/fabricioguidine/repo-security-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/fabricioguidine/repo-security-suite/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org)
 
-[![CI](https://github.com/fabricioguidine/repo-security-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/fabricioguidine/repo-security-suite/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org) [![Code style: Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff) [![Checked with mypy](https://img.shields.io/badge/mypy-strict-2a6db2.svg)](https://mypy-lang.org/) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://pre-commit.com/) [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](#)
-
-</div>
-
-> `rss` — one CLI, two scanners: **secret-leak detection** and **supply-chain compromise auditing** for your local clones and remote GitHub repos.
+`rss` — one CLI, two scanners: secret-leak detection and supply-chain compromise auditing for your local clones and remote GitHub repos.
 
 - `rss secrets` — scan local clones and remote GitHub repos for leaked API keys, tokens, and credentials (gitleaks + git-filter-repo). Originally [secrets-audit-toolkit](https://github.com/fabricioguidine/secrets-audit-toolkit) (merged here).
 - `rss deps` — scan lockfiles, manifests, install hooks, and lockfile history for known-compromised dependencies (Shai-Hulud, Chalk/Debug, Nx, Axios, etc.) via OSV + GHSA + curated IoC feeds. Originally [breach-radar](https://github.com/fabricioguidine/breach-radar) (merged here).
-
-## Table of Contents
-
-- [Features](#features)
-- [Architecture](#architecture)
-- [How a scan flows](#how-a-scan-flows)
-- [Requirements](#requirements)
-- [Quickstart](#quickstart)
-- [What `rss secrets` scans for](#what-rss-secrets-scans-for)
-- [What `rss deps` scans for](#what-rss-deps-scans-for)
-- [Command reference](#command-reference)
-- [Project structure](#project-structure)
-- [Development](#development)
-- [History](#history)
-- [License](#license)
 
 ## Features
 
